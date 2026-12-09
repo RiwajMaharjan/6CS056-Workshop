@@ -1,8 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,6 +18,16 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get(
+        'courses/search',
+        [CourseController::class, 'search']
+    )->name('courses.search');
+
+    Route::get(
+        '/students/data',
+        [StudentController::class, 'data']
+    )->name('students.data');
 
     Route::resource('students', StudentController::class);
     Route::resource('courses', CourseController::class);

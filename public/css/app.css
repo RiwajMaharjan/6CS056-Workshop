@@ -43,6 +43,7 @@ body {
     font-size: 14px;
 }
 .btn {
+    display: inline-block;
     background: #2563eb;
     color: #ffffff;
     border: 0;
@@ -73,7 +74,7 @@ td {
     text-align: left;
 }
 .form-group {
-    margin-bottom: 16px;
+    margin: 16px 0;
 }
 .form-group label {
     display: block;
@@ -83,11 +84,14 @@ td {
 .form-group input[type="email"],
 .form-group input[type="date"],
 .form-group input[type="number"],
+.form-group input[type="search"],
 .form-group select,
 .form-group textarea {
     width: 100%;
     max-width: 400px;
-    padding: 6px;
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
 }
 .form-group.checkbox label {
     display: inline;
@@ -99,4 +103,24 @@ td {
 }
 .inline-form {
     display: inline;
+}
+#student-pagination {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+#student-pagination button {
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+#student-pagination button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
 }
